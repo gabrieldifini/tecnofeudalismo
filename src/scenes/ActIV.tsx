@@ -1,13 +1,14 @@
 import { useRef } from 'react'
 import { useScene } from '../hooks/useScene'
 import { actIV as c } from '../content/acts'
-import { Credit, Placeholder } from '../components/Placeholder'
+import { ImagePanel } from '../components/Placeholder'
+import { imageAssets } from '../content/imageAssets'
 
 export default function ActIV() {
   const ref = useRef<HTMLElement>(null)
   useScene(ref, g => {
     const tl = g.timeline({ scrollTrigger: { trigger: '.pandemic', start: 'top top', end: '+=180%', pin: true, scrub: true } })
-    tl.from('.pandemic .ph', { scale: 1.12, filter: 'grayscale(1)' })
+    tl.from('.pandemic .ph', { clipPath: 'inset(50%)', scale: 1.12, filter: 'grayscale(1)' })
       .from('.pandemic .pandemic-copy > *', { autoAlpha: 0, y: 25, stagger: 0.15 })
       .from('.physical-side li', { autoAlpha: 0, x: -25, stagger: 0.12 })
       .from('.digital-side li', { autoAlpha: 0, x: 25, stagger: 0.12 })
@@ -17,7 +18,7 @@ export default function ActIV() {
   return (
     <section id="acto-4" ref={ref} className="act act-4">
       <div className="pandemic">
-        <Placeholder label={c.image} className="ph-pandemic" />
+        <ImagePanel label={c.image} className="ph-pandemic" asset={imageAssets.covidStreet} />
         <div className="pandemic-overlay" />
         <div className="pandemic-copy">
           <p className="kicker mono">{c.kicker}</p>
@@ -36,7 +37,6 @@ export default function ActIV() {
           <p className="pandemic-note">{c.note}</p>
           <p className="pandemic-bridge serif">{c.bridge}</p>
         </div>
-        <Credit>Crédito de imagen: completar</Credit>
       </div>
     </section>
   )

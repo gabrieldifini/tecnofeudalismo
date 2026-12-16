@@ -17,7 +17,7 @@ export default function Chrome() {
       <div className="progress" aria-hidden><i /></div>
       <nav className="chapters" aria-label="Capítulos">
         {chapters.map(c => (
-          <a key={c.id} href={`#${c.id}`} aria-current={active === c.id ? 'true' : undefined}>
+          <a key={c.id} href={`#${c.id}`} title={c.label} aria-current={active === c.id ? 'true' : undefined}>
             <span className="mono">{c.n}</span><b>{c.label}</b>
           </a>
         ))}

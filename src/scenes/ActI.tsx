@@ -1,14 +1,15 @@
 import { useRef } from 'react'
 import { useScene } from '../hooks/useScene'
 import { actI as c } from '../content/acts'
-import { Placeholder, Credit } from '../components/Placeholder'
+import { ImagePanel } from '../components/Placeholder'
+import { imageAssets } from '../content/imageAssets'
 
 export default function ActI() {
   const r = useRef<HTMLElement>(null)
   useScene(r, g => {
     // Escena 1: la imagen panorámica oscura se revela con el scroll
     g.timeline({ scrollTrigger: { trigger: '.land', start: 'top top', end: '+=180%', pin: true, scrub: true } })
-      .fromTo('.land .ph', { clipPath: 'inset(46% 0 46% 0)' }, { clipPath: 'inset(0% 0 0% 0)', ease: 'none' })
+      .fromTo('.land .ph', { clipPath: 'inset(50%)' }, { clipPath: 'inset(0% 0 0% 0)', ease: 'none' })
       .from('.land .kicker, .land h2', { autoAlpha: 0, y: 40, stagger: 0.2 }, '<0.3')
       .from('.land .intro', { autoAlpha: 0, y: 30 })
       .from('.land .note', { autoAlpha: 0, y: 30 })
@@ -21,7 +22,7 @@ export default function ActI() {
   return (
     <section id="acto-1" ref={r} className="act act-1">
       <div className="land">
-        <Placeholder label={c.image} />
+        <ImagePanel label={c.image} asset={imageAssets.feudalLandscape} />
         <div className="veil" />
         <div className="copy">
           <p className="kicker mono">{c.kicker}</p>
@@ -29,7 +30,6 @@ export default function ActI() {
           <p className="intro">{c.intro}</p>
           <p className="note serif">{c.note}</p>
         </div>
-        <Credit>Crédito de imagen: completar</Credit>
       </div>
       <div className="cmp">
         <div className="head">

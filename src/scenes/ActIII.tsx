@@ -1,13 +1,14 @@
 import { useRef } from 'react'
 import { useScene } from '../hooks/useScene'
 import { actIII as c } from '../content/acts'
-import { Credit, Placeholder } from '../components/Placeholder'
+import { ImagePanel } from '../components/Placeholder'
+import { imageAssets } from '../content/imageAssets'
 
 export default function ActIII() {
   const ref = useRef<HTMLElement>(null)
   useScene(ref, g => {
     const tl = g.timeline({ scrollTrigger: { trigger: '.crisis', start: 'top top', end: '+=220%', pin: true, scrub: true } })
-    tl.from('.crisis .ph', { clipPath: 'inset(45% 0)' })
+    tl.from('.crisis .ph', { clipPath: 'inset(50% 0)' })
       .from('.crisis .intro-copy > *', { autoAlpha: 0, y: 30, stagger: 0.16 })
       .from('.history-stage', { autoAlpha: 0, x: 45, stagger: 0.3 })
       .from('.crisis .caveat, .crisis .bridge', { autoAlpha: 0, y: 25, stagger: 0.2 })
@@ -16,7 +17,7 @@ export default function ActIII() {
   return (
     <section id="acto-3" ref={ref} className="act act-3">
       <div className="crisis">
-        <Placeholder label={c.image} className="ph-crisis" />
+        <ImagePanel label={c.image} className="ph-crisis" asset={imageAssets.lehmanBankruptcy} />
         <div className="crisis-shade" />
         <div className="crisis-content">
           <div className="intro-copy">
@@ -37,7 +38,6 @@ export default function ActIII() {
           <p className="caveat mono">{c.caveat}</p>
           <p className="bridge serif">{c.bridge}</p>
         </div>
-        <Credit>Crédito de imagen: completar</Credit>
       </div>
     </section>
   )

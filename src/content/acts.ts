@@ -123,6 +123,7 @@ export const actV = {
     ['Amazon', 'Intermedia entre vendedores y compradores.'],
     ['Meta', 'Organiza comunicación, contenidos y atención.'],
   ],
+  brands: ['Amazon', 'Google', 'Apple', 'Meta', 'Microsoft', 'NVIDIA'],
   loop: ['Más usuarios', 'Más actividad y datos', 'Más personalización y utilidad', 'Más dependencia y concentración'],
   enclosure:
     'Los cercamientos digitales evocan la privatización de tierras comunes: espacios de interacción quedan bajo reglas que sus comunidades no controlan. La analogía plantea quién gobierna esa infraestructura, no una equivalencia histórica.',

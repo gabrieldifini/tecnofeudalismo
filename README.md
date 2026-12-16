@@ -13,7 +13,7 @@
 - `src/components/Placeholder.tsx`  espacios de imagen rotulados.
 
 ## Imágenes
-Donde hay un `<Placeholder label="Imagen de ..."/>`, reemplazalo por `<img src alt loading="lazy">` y completá el crédito en `<Credit>`.
+Las imágenes locales están en `public/images/`; sus fuentes, autorías y licencias están documentadas en `IMAGE_CREDITS.md`. Los paneles usan `object-fit: cover` y carga diferida. Los logotipos vectoriales de Simple Icons están bajo CC0; las marcas siguen perteneciendo a sus titulares.
 
 ## Estado
 Implementados: Apertura, Actos I a VIII y cierre con bibliografía. Las imágenes históricas y documentales pendientes están identificadas con placeholders y créditos para reemplazarlas en los componentes de escena.

@@ -1,7 +1,8 @@
 import { useRef } from 'react'
 import { useScene } from '../hooks/useScene'
 import { actII as c } from '../content/acts'
-import { Credit, Placeholder } from '../components/Placeholder'
+import { ImagePanel } from '../components/Placeholder'
+import { imageAssets } from '../content/imageAssets'
 
 export default function ActII() {
   const ref = useRef<HTMLElement>(null)
@@ -10,7 +11,7 @@ export default function ActII() {
       .from('.marx-portrait .ph', { clipPath: 'inset(0 50% 0 50%)' })
       .from('.marx-portrait .copy > *', { autoAlpha: 0, y: 28, stagger: 0.18 })
     g.timeline({ scrollTrigger: { trigger: '.industry-floor', start: 'top top', end: '+=100%', pin: true, scrub: true } })
-      .from('.industry-floor .ph', { clipPath: 'inset(0 45% 0 45%)' })
+      .from('.industry-floor .ph', { clipPath: 'inset(0 50% 0 50%)' })
       .from('.industry-copy > *', { autoAlpha: 0, y: 28, stagger: 0.2 })
     const map = g.timeline({ scrollTrigger: { trigger: '.mode-map', start: 'top top', end: '+=180%', pin: true, scrub: true } })
     map.from('.mode-map .mode-line', { scaleX: 0, transformOrigin: 'left center' })
@@ -21,24 +22,22 @@ export default function ActII() {
   return (
     <section id="acto-2" ref={ref} className="act act-2">
       <div className="marx-portrait">
-        <Placeholder label={c.image} className="ph-marx" />
+        <ImagePanel label={c.image} className="ph-marx" asset={imageAssets.marxPortrait} />
         <div className="copy">
           <p className="kicker mono">{c.kicker}</p>
           <h2 className="serif">{c.title}</h2>
           <p>{c.intro}</p>
           <p className="marx-pull serif">{c.mode}</p>
         </div>
-        <Credit>Crédito del retrato: completar</Credit>
       </div>
       <div className="industry-floor">
-        <Placeholder label={c.industry.image} className="ph-industry" />
+        <ImagePanel label={c.industry.image} className="ph-industry" asset={imageAssets.industrialFactory} />
         <div className="industry-shade" />
         <div className="industry-copy">
           <p className="kicker mono">Revolución industrial</p>
           <h3 className="serif">{c.industry.title}</h3>
           <p>{c.industry.text}</p>
         </div>
-        <Credit>Crédito de imagen: completar</Credit>
       </div>
       <div className="mode-map">
         <p className="kicker mono">Una articulación histórica</p>
